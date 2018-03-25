@@ -30,3 +30,28 @@ Airin's config is a simple INI-formatted file. It has three sections: `server`, 
 | Name | Description | Default value |
 | --- | --- | --- |
 | `enable` | If set to 0, Airin will accept any connection without authorization | `1` |
+
+## Runtime configuration
+Airin stores its runtime configuration in the database. If the database is not available and `continue_on_db_fault` parameter of the INI file is set to `1`, Airin will use its defaults. Runtime configuration management is done by sending `/config` command directly to the chat by the privileged user. See [[Chat commands]] and [[User authentication]] for more information.
+### Configurable values
+| Name | Description | Default value |
+| --- | --- | --- |
+| `message_amount_max` | Maximal message amount which user can request using `LOG` command | `500` |
+| `message_amount_default` | Default message amount which user can request using `LOG` command | `20` |
+| `use_log_request_queue` | Use `LOG` requests queue instead of immediate response to prevent server overloading | `0` |
+| `max_log_queue_length` | Maximal `LOG` request queue size. If reached, `LOG` requests will be declined | `50` |
+| `log_queue_flush_timeout` | Time (in milliseconds) that should pass before the next `LOG` request queue item will be sent | `500` |
+| `message_length` | Maximal length of the message that user can send | `2048` |
+| `max_name_length` | Maximal nickname length that user can set | `20` |
+| `default_username` | Username that will be used when no nickname is set | `Anonyamous` |
+| `force_default_name` | Force default username and ignore users' one | `0` |
+| `ping_poll_time` | Ping poll timeout in milliseconds. Used to detect and remove hung users | `10000` |
+| `ping_miss_tolerance` | Maximal amount of missed ping requests. User will be disconnected if reached | `5` |
+| `color_reset_max` | Maximal amount of nickname color resetting tries. 0 disables this feature | `0` |
+| `message_delay` | Delay between messages sent by a user in seconds. This delay prevents chat flooding | `5` |
+| `delay_troll` | If set to 1, user will be blocked from sending messages every time they try before `message_delay` time | `0` |
+| `allow_readonly` | Allow users to log in using readonly mode | `1` |
+| `disclose_user_ids` | If set to `1`, Airin will send users' external logins to the chat, otherwise `null` will be sent | `0` |
+| `use_misc_as_name` | Use miscellaneous info from the database as users' nicknames | `0` |
+| `use_xff_header` | Use X-Forwarded-For header to determine user's IP address. Useful when Airin is behind the reverse proxy | `0` |
+| `deprecation_message` | A message that will be shown to user when they use old [[API level|API#Levels]] | `Your API Level is deprecated, use higher one!` |
