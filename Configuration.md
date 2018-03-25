@@ -54,4 +54,4 @@ Airin stores its runtime configuration in the database. If the database is not a
 | `disclose_user_ids` | If set to `1`, Airin will send users' external logins to the chat, otherwise `null` will be sent | `0` |
 | `use_misc_as_name` | Use miscellaneous info from the database as users' nicknames | `0` |
 | `use_xff_header` | Use X-Forwarded-For header to determine user's IP address. Useful when Airin is behind the reverse proxy | `0` |
-| `deprecation_message` | A message that will be shown to user when they use old [[API level\|API#Levels]] | `Your API Level is deprecated, use higher one!` |
+| `deprecation_message` | A message that will be shown to user when they use old [[API]] level | `Your API Level is deprecated, use higher one!` |
