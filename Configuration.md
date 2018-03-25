@@ -1,5 +1,5 @@
 # Configuration
-Before using of Airin you need to configure it. Airin stores the most of configuration in the database but uses config file for database connection and server settings.
+Before using Airin you need to configure it. Airin stores the most of configuration in the database but uses config file for database connection and server settings.
 ## Configuration file
 Airin's config is a simple INI-formatted file. It has three sections: `server`, which describes generic server settings (port, TLS capability, etc), `external_auth` (it has only one parameter) and `database` (obviously, database connection settings).
 ### `server` section
