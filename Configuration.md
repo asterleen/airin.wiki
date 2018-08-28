@@ -14,7 +14,7 @@ Airin's config is a simple INI-formatted file. It has three sections: `server`, 
 | `ssl_certificate` | If `secure_mode` is set to `1`, specifies the SSL/TLS certificate file for WSS | empty |
 | `ssl_intermediate_cert` | Optional intermediate CA certificate file | empty |
 | `ssl_key` | SSL key for the certificate | empty |
-| `continue_on_db_fault` | Tells Airin to start up even when database is inaccessible or not | 0 |
+| `continue_on_db_fault` | Tells Airin to work even when database is inaccessible or not. When set to 1, Airin will accept any connection and any message but will not keep them. | `0` |
 
 ### `database` section
 | Name | Description | Default value |
@@ -25,6 +25,8 @@ Airin's config is a simple INI-formatted file. It has three sections: `server`, 
 | `username` | Database user name | `airin` |
 | `password` | Database password | `paswd` |
 | `server_ping` | By default MySQL server disconnects after 8 hours of inactivity. If this parameter is set, Airin will execute `SELECT 1` every `n` milliseconds to prevent this behavior. 0 disables this feature | `0` |
+| `reconnect_attempts` | Number of attempts that Airin will do when a database connection is lost. `0` means never. | `0` |
+| `reconnect_timeout` | Time Airin will wait for between reconnection attemtps in milliseconds. | `1000` |
 
 ### `external_auth` section
 | Name | Description | Default value |
